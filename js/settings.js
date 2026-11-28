@@ -35,9 +35,13 @@
       <div class="btn-row"><button class="btn btn-primary" type="submit">Save</button></div></form></section>
       <section class="card"><div class="card-head"><h2>This device</h2></div>
       <div class="row2"><label class="field"><span>Your name (shown next to your changes)</span><input id="devName" value="${U.esc(A().who())}"/></label><label class="field"><span>Appearance</span><select id="devTheme">${U.opts([{ value: 'auto', label: 'Follow the device' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }], localStorage.getItem('vc-theme') || 'auto')}</select></label></div>
+      <div class="row2"><label class="field"><span>Seasonal touches in the top bar</span><select id="devSeason">${U.opts([{ value: 'on', label: 'Animation and colours' }, { value: 'colors', label: 'Colours only' }, { value: 'off', label: 'Off' }], global.Seasons ? Seasons.mode() : 'on')}</select></label><label class="field"><span>Preview a season or holiday</span><select id="devSeasonPrev">${U.opts([{ value: '', label: global.Seasons ? 'Today: ' + Seasons.THEMES[Seasons.themeFor()].name : 'Today' }, ...(global.Seasons ? Object.entries(Seasons.THEMES).map(([k, t]) => ({ value: k, label: t.name })) : [])], (global.Seasons && Seasons.previewing()) || '')}</select></label></div>
+      <p class="small muted">Leaves in fall, snow in winter, petals in spring and sunshine in summer, with special touches for New Year, Valentine’s Day, St. Patrick’s Day, Easter, the Fourth of July, Halloween, Thanksgiving and the December holidays. A preview lasts until the app is reloaded. If the device is set to reduce motion, only the colours change.</p>
       <p class="small muted">The logo comes from the file <code>vc.png</code> in the app’s folder on GitHub. Replace that file to change it.</p></section>`;
     U.$('#propForm', el).onsubmit = async (e) => { e.preventDefault(); const v = U.formValues(e.target); await A().saveSettings(v, 'Property settings'); U.toast('Saved.', 'ok'); };
     U.$('#devName', el).onchange = (e) => { A().pref('name', e.target.value.trim() || 'Owner'); A().applyBrand(); U.toast('Name saved on this device.', 'ok'); };
+    U.$('#devSeason', el).onchange = (e) => { if (global.Seasons) Seasons.setMode(e.target.value); };
+    U.$('#devSeasonPrev', el).onchange = (e) => { if (global.Seasons) Seasons.preview(e.target.value); };
     U.$('#devTheme', el).onchange = (e) => { const t = e.target.value; try { localStorage.setItem('vc-theme', t); } catch (_) { /* ignore */ } const d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); };
   }
 
