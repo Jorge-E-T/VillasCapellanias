@@ -1,11 +1,11 @@
 /* Service worker: lets the app open offline and be installed on phones.
    Network first: online you always get the newest files; offline the last copy is used.
    Records are never stored here; they stay encrypted in the browser's database. */
-const CACHE = 'vc-shell-v10';
+const CACHE = 'vc-shell-v11';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/styles.css', './vc.png',
   './js/utils.js', './js/store.js', './js/model.js', './js/charts.js', './js/importer.js', './js/sync.js', './js/forms.js',
-  './js/pages.js', './js/pages-books.js', './js/reports.js', './js/settings.js', './js/legal.js', './lib/jszip.min.js',
+  './js/pages.js', './js/pages-books.js', './js/reports.js', './js/settings.js', './js/legal.js', './js/seasons.js', './lib/jszip.min.js',
   './fonts/signatures/dancing-script.woff2', './fonts/signatures/great-vibes.woff2', './fonts/signatures/allura.woff2', './fonts/signatures/alex-brush.woff2', './fonts/signatures/sacramento.woff2', './fonts/signatures/pinyon-script.woff2', './fonts/signatures/homemade-apple.woff2', './fonts/signatures/mrs-saint-delafield.woff2',
   './templates/lease.docx', './templates/rules-and-regulations.docx', './templates/security-deposit-letter.docx', './templates/statute-83-49.docx', './templates/three-day-notice.docx', './templates/lease-extension.docx', './templates/renewal-letter.docx', './js/app.js', './firebase-config.js',
   './lib/exceljs.min.js', './lib/firebase/firebase-app-compat.js', './lib/firebase/firebase-auth-compat.js', './lib/firebase/firebase-firestore-compat.js',
